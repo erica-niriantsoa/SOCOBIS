@@ -5,6 +5,7 @@ import bean.CGenUtil;
 
 import java.sql.Connection;
 import stock.MvtStockFille;
+import vente.echange.*;
 
 public class As_BondeLivraisonClientFille extends ClassFille{
     String id , produit,numbl,idventedetail,unite,idbc_fille,compte_vente,compte_achat;
@@ -137,6 +138,15 @@ public class As_BondeLivraisonClientFille extends ClassFille{
         mf.setIdProduit(this.getProduit());
         mf.setSortie(this.getQuantite());
         mf.setIdVenteDetail(this.getIdventedetail());
+        return mf;
+    }
+
+    public EchangeDetail genererEchangeDetail()throws Exception
+    {
+        EchangeDetail mf=new EchangeDetail();
+        mf.setIdProduitRetour(this.getProduit());
+        mf.setQteRetour(this.getQuantite());
+        mf.setPuRetour(this.getPu());
         return mf;
     }
 

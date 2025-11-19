@@ -12,6 +12,8 @@ import stock.MvtStockFille;
 import utilitaire.Utilitaire;
 import utils.ConstanteEtatStation;
 import utils.ConstanteStation;
+import vente.echange.Echange;
+import vente.echange.EchangeDetail;
 import utilitaire.UtilDB;   
 
 import java.sql.Date;
@@ -188,6 +190,47 @@ public class As_BondeLivraisonClient extends ClassMere{
             if(c!=null&&estOuvert==true)c.close();
         }
     }
+
+    public Echange genererEchange(Connection c,String id)throws Exception
+    {
+        boolean estOuvert=false;
+        try
+        {
+            if(c==null)
+            {
+                c=new UtilDB().GetConn();
+                estOuvert=true;
+            }
+            this.setId(id);
+            
+            As_BondeLivraisonClient bl = (As_BondeLivraisonClient) this.getById(this.getId(),"AS_BONDELIVRAISON_CLIENT",c);           
+            
+            
+            Echange mv=new Echange();
+            mv.setIdClient(bl.getIdclient());
+            mv.setIdMagasin(bl.getMagasin());
+            mv.setIdBondeLivraison(bl.getId());
+
+            
+            As_BondeLivraisonClientFille_Cpl[] listeF=(As_BondeLivraisonClientFille_Cpl[]) this.getListeFilleCpl("rapprochement_bf_client",c);
+            EchangeDetail[]lf=new EchangeDetail[listeF.length];
+            for(int i=0;i<listeF.length;i++) {
+                lf[i]=listeF[i].genererEchangeDetail();
+		        lf[i].setIdEchange(mv.getId());
+            }
+            mv.setFille(lf);
+            return mv;
+        }
+        catch(Exception e)
+        {
+            throw e;
+        }
+        finally
+        {
+            if(c!=null&&estOuvert==true)c.close();
+        }
+    }
+
     public VenteDetails[] getListeVenteDetails(String nTBLFille, Connection c)throws Exception{
 
         As_BondeLivraisonClientFille crt = new As_BondeLivraisonClientFille();

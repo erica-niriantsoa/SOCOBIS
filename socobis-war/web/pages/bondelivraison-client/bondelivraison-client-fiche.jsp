@@ -47,6 +47,7 @@ try{
     String pageActuel = "bondelivraison-client/bondelivraison-client-fiche.jsp";
 
     String pageModif = "bondelivraison-client/bondelivraison-client-saisie.jsp";
+    String pageEchange = "vente/echange/echange-saisie.jsp";
     String classe = "vente.As_BondeLivraisonClient";
     
     Map<String, String> map = new HashMap<String, String>();
@@ -92,6 +93,11 @@ try{
                                 <a class="btn btn-success pull-right"  href="<%=(String) session.getValue("lien") + "?but=stock/mvtstock-saisie.jsp?idBLC=" + id%>" >G&eacute;n&eacute;rer mouvement de stock</a>
                             <% } %>
 
+                             
+                            <% if(blf.getEtat() >= ConstanteEtat.getEtatValider()){ %>
+                                <a class="btn btn-warning pull-right"  href="<%= lien + "?but="+ pageEchange +"&id=" + id%>" style="margin-right: 10px">Eacute;changer des produits</a>
+                            <% } %>
+
                         </div>
                         <br/>
 
@@ -109,6 +115,7 @@ try{
                     <li class="<%=map.get("inc/mouvementstock-liste-detail")%>"><a href="<%= lien %>?but=<%= pageActuel %>&id=<%= id %>&tab=inc/mouvementstock-liste-detail">Mouvement de Stock</a></li>
                     <li class="<%=map.get("inc/vente-cpl-visee")%>"><a href="<%= lien %>?but=<%= pageActuel %>&id=<%= id %>&tab=inc/vente-cpl-visee">Facture</a></li>
                     <li class="<%=map.get("inc/rapprochement")%>"><a href="<%= lien %>?but=<%= pageActuel %>&id=<%= id %>&tab=inc/rapprochement">Rapprochement</a></li>
+                    <li class="<%=map.get("inc/echange")%>"><a href="<%= lien %>?but=<%= pageActuel %>&id=<%= id %>&tab=inc/echange">Echange</a></li>
                 </ul>
                 <div class="tab-content">
                     <jsp:include page="<%= tab %>" >
