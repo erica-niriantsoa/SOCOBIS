@@ -107,9 +107,9 @@
     pi.getFormu().makeHtmlInsertTabIndex();
     pi.getFormufle().makeHtmlInsertTableauIndex();
     String titre = "Saisie d'un bon de livraison";
-        if(request.getParameter("acte")!=null){
-            titre = "Modification d'un bon de livraison";
-        }   
+        // if(request.getParameter("acte")!=null){
+        //     titre = "Modification d'un bon de livraison";
+    // }   
 %>
 <div class="content-wrapper">
     <!-- A modifier -->
