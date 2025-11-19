@@ -1,6 +1,8 @@
 package vente.echange;
 
 import bean.ClassMere;
+import caisse.DetailsBonCaisse;
+import caisse.VirementIntraCaisse;
 import bean.ClassMAPTable;
 import java.sql.Connection;
 import java.sql.Date;
@@ -17,7 +19,7 @@ public class Echange extends ClassMere {
     protected String idMagasin;
     protected String motif;
     protected String remarque;
-    
+
 
     public Echange() {
         this.setNomTable("echange_produit");
@@ -108,5 +110,15 @@ public class Echange extends ClassMere {
     public ClassMAPTable createObject(String u, Connection c) throws Exception {
         this.setEtat(1);
         return super.createObject(u, c);
+    }
+    
+    @Override
+    public Object validerObject(String u, Connection c) throws Exception {
+        VirementIntraCaisse vic=this.createVirementIntraCaisse();
+        vic.createObject(u, c);
+        vic.validerObject(u, c);
+        DetailsBonCaisse dbc=this.createBonCaisse();
+        dbc.createObject(u, c);
+        return super.validerObject(u, c); 
     }
 }
